@@ -32,7 +32,6 @@ function ShowcaseCarousel({
 }: ShowcaseCarouselProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [isPaused, setIsPaused] = useState(false);
-
   const scrollByStep = useCallback((direction: "prev" | "next") => {
     const el = trackRef.current;
     if (!el) return;
@@ -113,6 +112,8 @@ export default function HomePage() {
   const [activeCategory, setActiveCategory] = useState<string>("All");
 
   const categories = ["All", "Dental Care", "Skin & Aesthetics"];
+  const [currentYear, setCurrentYear] = useState<number>(2026);
+
 
   const filteredServices =
     activeCategory === "All"
@@ -137,6 +138,9 @@ export default function HomePage() {
       block: "start",
     });
   };
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
@@ -525,7 +529,7 @@ export default function HomePage() {
 
         <div className="mx-auto max-w-6xl pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <span>
-            © {new Date().getFullYear()} {siteConfig.clinicName}. All rights
+            © {currentYear} {siteConfig.clinicName}. All rights reserved.
             reserved.
           </span>
           <span>Instant WhatsApp Booking & Slot Management</span>
