@@ -349,7 +349,7 @@ export default function HomePage() {
           {siteConfig.doctors.map((doc) => (
             <div
               key={doc.id}
-              className="snap-start shrink-0 w-full sm:w-[calc(50%-0.625rem)] flex flex-col sm:flex-row gap-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-teal-300"
+              className="snap-start shrink-0 w-full sm:w-[calc(50%-0.625rem)] flex flex-row md:flex-row items-center gap-5 rounded-2xl border border-slate-200 bg-white p-3 md:p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-teal-300"
             >
               <img
                 src={doc.photoUrl}
